@@ -1,222 +1,280 @@
 # RSUDP NTB ERP System
 
-A comprehensive Enterprise Resource Planning (ERP) system designed specifically for RSUDP NTB (Rumah Sakit Umum Daerah Provinsi Nusa Tenggara Barat).
+Sistem ERP (Enterprise Resource Planning) untuk Rumah Sakit Umum Daerah Provinsi Nusa Tenggara Barat (RSUDP NTB).
 
-## Features
+## 🏥 Tentang Aplikasi
 
-### Core Modules
-- **Patient Management**: Complete patient records, medical history, and demographics
-- **Appointment Scheduling**: Doctor appointments, scheduling, and management
-- **Employee Management**: Staff records, roles, and permissions
-- **Inventory Management**: Medical supplies, equipment, and medication tracking
-- **Financial Management**: Revenue, expenses, and financial reporting
-- **Reports & Analytics**: Comprehensive reporting and dashboard analytics
+Aplikasi ERP RSUDP NTB adalah sistem manajemen rumah sakit yang komprehensif yang mencakup:
 
-### Key Features
-- Modern, responsive web interface
-- Role-based access control
-- Real-time dashboard with charts and statistics
-- Comprehensive search and filtering
-- Data export capabilities
-- Mobile-friendly design
-- Secure authentication and authorization
+- **Manajemen Pasien**: Pendaftaran, data medis, riwayat kunjungan
+- **Manajemen Janji Temu**: Penjadwalan, konfirmasi, follow-up
+- **Manajemen Karyawan**: Data pegawai, departemen, posisi
+- **Manajemen Inventori**: Stok obat, alat medis, peralatan
+- **Manajemen Keuangan**: Transaksi, laporan pendapatan/pengeluaran
+- **Laporan**: Dashboard, statistik, export data
 
-## Technology Stack
+## 🚀 Teknologi yang Digunakan
 
 ### Backend
-- Node.js with Express.js
-- MongoDB with Mongoose ODM
-- JWT for authentication
-- Express validation
-- Helmet for security
-- Rate limiting
+- **Node.js** - Runtime JavaScript
+- **Express.js** - Web framework
+- **MongoDB** - Database NoSQL
+- **Mongoose** - ODM untuk MongoDB
+- **JWT** - Authentication
+- **bcryptjs** - Password hashing
+- **express-validator** - Input validation
 
 ### Frontend
-- React 18 with TypeScript
-- Material-UI (MUI) for components
-- React Router for navigation
-- Axios for API calls
-- Recharts for data visualization
+- **React 18** - UI library
+- **TypeScript** - Type safety
+- **React Router** - Client-side routing
+- **React Query** - Data fetching & caching
+- **React Hook Form** - Form management
+- **Tailwind CSS** - Styling
+- **Lucide React** - Icons
 
-## Installation
+## 📋 Prasyarat
 
-### Prerequisites
-- Node.js (v16 or higher)
-- MongoDB (v4.4 or higher)
-- npm or yarn
+- Node.js (v16 atau lebih baru)
+- MongoDB (v4.4 atau lebih baru)
+- npm atau yarn
 
-### Backend Setup
+## 🛠️ Instalasi
 
-1. Install dependencies:
+### 1. Clone Repository
 ```bash
+git clone <repository-url>
+cd rsudp-ntb-erp
+```
+
+### 2. Install Dependencies
+```bash
+# Install backend dependencies
 npm install
-```
 
-2. Create environment file:
-```bash
-cp .env.example .env
-```
-
-3. Update the `.env` file with your configuration:
-```env
-MONGODB_URI=mongodb://localhost:27017/rsudp_ntb_erp
-JWT_SECRET=your_super_secret_jwt_key_here
-PORT=5000
-```
-
-4. Start the server:
-```bash
-npm run server
-```
-
-### Frontend Setup
-
-1. Navigate to client directory:
-```bash
+# Install frontend dependencies
 cd client
-```
-
-2. Install dependencies:
-```bash
 npm install
+cd ..
 ```
 
-3. Start the development server:
+### 3. Setup Environment Variables
 ```bash
-npm start
+# Copy environment template
+cp .env.example .env
+
+# Edit .env file sesuai kebutuhan
+nano .env
 ```
 
-### Database Seeding
-
-To populate the database with sample data:
-
+### 4. Setup Database
 ```bash
-node server/scripts/seed.js
+# Pastikan MongoDB berjalan
+# Kemudian jalankan script inisialisasi database
+node database/init.js
 ```
 
-This will create:
-- Admin user (admin/admin123)
-- Doctor user (doctor1/doctor123)
-- Nurse user (nurse1/nurse123)
-- Sample patients
-- Sample inventory items
+### 5. Start Application
+```bash
+# Development mode (menjalankan backend dan frontend bersamaan)
+npm run dev
 
-## Usage
+# Atau jalankan secara terpisah:
+# Terminal 1 - Backend
+npm run server
 
-### Default Login Credentials
-- **Admin**: username: `admin`, password: `admin123`
-- **Doctor**: username: `doctor1`, password: `doctor123`
-- **Nurse**: username: `nurse1`, password: `nurse123`
+# Terminal 2 - Frontend
+npm run client
+```
 
-### Accessing the Application
-1. Open your browser and navigate to `http://localhost:3000`
-2. Login with the provided credentials
-3. Explore the different modules through the sidebar navigation
+## 🔐 Login Default
 
-## API Documentation
+Setelah inisialisasi database, gunakan kredensial berikut:
+
+### Administrator
+- **Username**: `admin`
+- **Password**: `admin123`
+- **Role**: Administrator penuh
+
+### Dokter
+- **Username**: `dr.surya`
+- **Password**: `doctor123`
+- **Role**: Dokter
+
+## 📁 Struktur Project
+
+```
+rsudp-ntb-erp/
+├── client/                 # Frontend React
+│   ├── public/
+│   ├── src/
+│   │   ├── components/     # Komponen UI
+│   │   ├── pages/         # Halaman aplikasi
+│   │   ├── services/      # API services
+│   │   ├── hooks/         # Custom hooks
+│   │   └── utils/         # Utility functions
+│   └── package.json
+├── server/                 # Backend Express
+│   ├── models/            # Database models
+│   ├── routes/            # API routes
+│   ├── middleware/        # Custom middleware
+│   └── index.js
+├── database/              # Database scripts
+│   └── init.js
+├── uploads/               # File uploads
+└── package.json
+```
+
+## 🔧 Konfigurasi
+
+### Environment Variables
+
+```env
+# Database
+MONGODB_URI=mongodb://localhost:27017/rsudp_ntb_erp
+DB_NAME=rsudp_ntb_erp
+
+# Server
+PORT=5000
+NODE_ENV=development
+
+# JWT
+JWT_SECRET=your_super_secret_jwt_key_here
+JWT_EXPIRE=7d
+
+# Email (opsional)
+SMTP_HOST=smtp.gmail.com
+SMTP_PORT=587
+SMTP_USER=your_email@gmail.com
+SMTP_PASS=your_app_password
+
+# File Upload
+MAX_FILE_SIZE=10485760
+UPLOAD_PATH=./uploads
+
+# Hospital Info
+HOSPITAL_NAME=RSUDP NTB
+HOSPITAL_ADDRESS=Jl. Selaparang No. 1, Mataram, Nusa Tenggara Barat
+HOSPITAL_PHONE=(0370) 123456
+HOSPITAL_EMAIL=info@rsudpntb.go.id
+```
+
+## 📊 API Endpoints
 
 ### Authentication
-- `POST /api/auth/login` - User login
-- `POST /api/auth/register` - User registration
+- `POST /api/auth/login` - Login user
+- `POST /api/auth/register` - Register user
 - `GET /api/auth/me` - Get current user
-- `PUT /api/auth/profile` - Update user profile
+- `PUT /api/auth/profile` - Update profile
+- `PUT /api/auth/change-password` - Change password
 
 ### Patients
 - `GET /api/patients` - Get all patients
-- `POST /api/patients` - Create new patient
 - `GET /api/patients/:id` - Get patient by ID
+- `POST /api/patients` - Create patient
 - `PUT /api/patients/:id` - Update patient
-- `DELETE /api/patients/:id` - Deactivate patient
+- `DELETE /api/patients/:id` - Delete patient
 
 ### Appointments
 - `GET /api/appointments` - Get all appointments
-- `POST /api/appointments` - Create new appointment
 - `GET /api/appointments/:id` - Get appointment by ID
+- `POST /api/appointments` - Create appointment
 - `PUT /api/appointments/:id` - Update appointment
 - `DELETE /api/appointments/:id` - Cancel appointment
 
 ### Inventory
 - `GET /api/inventory` - Get all inventory items
-- `POST /api/inventory` - Create new inventory item
-- `GET /api/inventory/:id` - Get inventory item by ID
-- `PUT /api/inventory/:id` - Update inventory item
-- `DELETE /api/inventory/:id` - Delete inventory item
+- `GET /api/inventory/:id` - Get item by ID
+- `POST /api/inventory` - Create item
+- `PUT /api/inventory/:id` - Update item
+- `DELETE /api/inventory/:id` - Delete item
 
 ### Finance
 - `GET /api/finance/transactions` - Get all transactions
-- `POST /api/finance/transactions` - Create new transaction
-- `GET /api/finance/dashboard` - Get financial dashboard data
+- `POST /api/finance/transactions` - Create transaction
+- `GET /api/finance/dashboard` - Get financial dashboard
 
 ### Reports
-- `GET /api/reports/patients` - Generate patient reports
-- `GET /api/reports/appointments` - Generate appointment reports
-- `GET /api/reports/financial` - Generate financial reports
-- `GET /api/reports/inventory` - Generate inventory reports
+- `GET /api/reports/patients` - Patient reports
+- `GET /api/reports/appointments` - Appointment reports
+- `GET /api/reports/financial` - Financial reports
+- `GET /api/reports/inventory` - Inventory reports
 
-## Development
+## 🎨 Fitur UI/UX
 
-### Running in Development Mode
+- **Responsive Design** - Optimal di desktop, tablet, dan mobile
+- **Dark/Light Mode** - Tema yang dapat disesuaikan
+- **Real-time Updates** - Data terupdate secara real-time
+- **Intuitive Navigation** - Navigasi yang mudah dipahami
+- **Accessibility** - Mendukung screen reader dan keyboard navigation
+- **Loading States** - Indikator loading yang jelas
+- **Error Handling** - Penanganan error yang user-friendly
+
+## 🔒 Keamanan
+
+- **JWT Authentication** - Token-based authentication
+- **Password Hashing** - Password di-hash dengan bcrypt
+- **Input Validation** - Validasi input di backend dan frontend
+- **CORS Protection** - Konfigurasi CORS yang aman
+- **Rate Limiting** - Pembatasan request per IP
+- **Helmet.js** - Security headers
+
+## 📈 Monitoring & Logging
+
+- **Health Check** - Endpoint `/api/health` untuk monitoring
+- **Error Logging** - Log error ke console
+- **Request Logging** - Log semua request API
+- **Performance Monitoring** - Monitoring performa aplikasi
+
+## 🚀 Deployment
+
+### Production Build
 ```bash
-# Install all dependencies
-npm run install-all
+# Build frontend
+cd client
+npm run build
 
-# Start both backend and frontend
-npm run dev
+# Start production server
+cd ..
+npm start
 ```
 
-### Project Structure
-```
-rsudp-ntb-erp/
-├── client/                 # React frontend
-│   ├── public/
-│   ├── src/
-│   │   ├── components/     # Reusable components
-│   │   ├── pages/         # Page components
-│   │   ├── contexts/      # React contexts
-│   │   └── utils/         # Utility functions
-│   └── package.json
-├── server/                 # Node.js backend
-│   ├── models/            # Database models
-│   ├── routes/            # API routes
-│   ├── middleware/        # Custom middleware
-│   ├── scripts/           # Database scripts
-│   └── index.js
-├── uploads/               # File uploads
-└── package.json
+### Docker (Opsional)
+```dockerfile
+# Dockerfile untuk production
+FROM node:16-alpine
+WORKDIR /app
+COPY package*.json ./
+RUN npm install --production
+COPY . .
+EXPOSE 5000
+CMD ["npm", "start"]
 ```
 
-## Security Features
+## 🤝 Kontribusi
 
-- JWT-based authentication
-- Password hashing with bcrypt
-- Rate limiting to prevent abuse
-- Input validation and sanitization
-- CORS configuration
-- Helmet for security headers
+1. Fork repository
+2. Buat feature branch (`git checkout -b feature/AmazingFeature`)
+3. Commit perubahan (`git commit -m 'Add some AmazingFeature'`)
+4. Push ke branch (`git push origin feature/AmazingFeature`)
+5. Buat Pull Request
 
-## Contributing
+## 📝 Lisensi
 
-1. Fork the repository
-2. Create a feature branch
-3. Make your changes
-4. Add tests if applicable
-5. Submit a pull request
+Distributed under the MIT License. See `LICENSE` for more information.
 
-## License
+## 📞 Kontak
 
-This project is licensed under the MIT License - see the LICENSE file for details.
+- **RSUDP NTB**: [Website](https://rsudpntb.go.id)
+- **Email**: info@rsudpntb.go.id
+- **Phone**: (0370) 123456
 
-## Support
+## 🙏 Acknowledgments
 
-For support and questions, please contact the development team at info@rsudpntb.go.id
-
-## Hospital Information
-
-**RSUDP NTB**
-Jl. Selaparang No. 1, Mataram, Nusa Tenggara Barat
-Phone: (0370) 123456
-Email: info@rsudpntb.go.id
+- Tim pengembang RSUDP NTB
+- Komunitas open source
+- Semua kontributor yang telah membantu
 
 ---
 
-© 2024 RSUDP NTB. All rights reserved.
+**RSUDP NTB ERP System v1.0.0** - Dibuat dengan ❤️ untuk RSUDP NTB
