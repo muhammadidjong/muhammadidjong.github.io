@@ -1,0 +1,265 @@
+:root {
+  --bg: #f4f6ff;
+  --card: #ffffff;
+  --text: #171a2d;
+  --muted: #5f6683;
+  --primary: #4f46e5;
+  --accent: #f59e0b;
+  --good: #16a34a;
+  --bad: #dc2626;
+  --surface: #eef2ff;
+  --surface-dark: #1f2542;
+  --shadow: 0 14px 28px rgba(79, 70, 229, 0.12);
+}
+
+:root.dark {
+  --bg: #0f1224;
+  --card: #1a1f36;
+  --text: #eff2ff;
+  --muted: #bcc3df;
+  --primary: #818cf8;
+  --accent: #fbbf24;
+  --good: #4ade80;
+  --bad: #f87171;
+  --surface: #2a3053;
+  --shadow: 0 14px 28px rgba(0, 0, 0, 0.35);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: "Inter", "Segoe UI", system-ui, sans-serif;
+  background: radial-gradient(circle at 90% 0%, #dfe5ff 0%, var(--bg) 45%);
+  color: var(--text);
+}
+
+.app-shell {
+  max-width: 560px;
+  margin: 0 auto;
+  padding: 1rem 1rem 2.5rem;
+  display: grid;
+  gap: 0.9rem;
+}
+
+.card {
+  background: var(--card);
+  border-radius: 18px;
+  box-shadow: var(--shadow);
+  padding: 1rem;
+}
+
+.topbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.topbar h1 {
+  margin: 0.1rem 0 0;
+  font-size: 1.45rem;
+}
+
+.eyebrow {
+  margin: 0;
+  font-size: 0.72rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.chip {
+  border: none;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--primary) 18%, transparent);
+  color: var(--text);
+  padding: 0.45rem 0.75rem;
+  font-weight: 600;
+}
+
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.75rem;
+}
+
+.stat {
+  text-align: center;
+}
+
+.stat span {
+  display: block;
+  color: var(--muted);
+  font-size: 0.78rem;
+}
+
+.stat strong {
+  font-size: 1.1rem;
+}
+
+.mission-card {
+  display: grid;
+  gap: 0.7rem;
+}
+
+.mission-card h2 {
+  margin: 0.2rem 0 0.25rem;
+  font-size: 1.1rem;
+}
+
+.mission-card small {
+  color: var(--muted);
+}
+
+.progress-wrap {
+  width: 100%;
+  height: 14px;
+  border-radius: 999px;
+  overflow: hidden;
+  background: #d7defe;
+}
+
+.progress-bar {
+  width: 0;
+  height: 100%;
+  background: linear-gradient(90deg, var(--primary), var(--accent));
+  transition: width 0.25s ease;
+}
+
+.prompt-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+.arabic-word {
+  font-size: 2rem;
+  margin: 0.7rem 0 0.1rem;
+  direction: rtl;
+  text-align: right;
+  font-weight: 700;
+}
+
+.translit {
+  margin: 0;
+  color: var(--muted);
+  font-style: italic;
+}
+
+.prompt-card h3 {
+  margin: 0.7rem 0 1rem;
+  font-size: 1.05rem;
+}
+
+.options {
+  display: grid;
+  gap: 0.55rem;
+}
+
+.option-btn {
+  border: 2px solid transparent;
+  border-radius: 12px;
+  padding: 0.8rem;
+  text-align: left;
+  background: var(--surface);
+  color: var(--text);
+  font-weight: 600;
+}
+
+.option-btn.correct {
+  border-color: var(--good);
+  background: color-mix(in srgb, var(--good) 20%, var(--card));
+}
+
+.option-btn.wrong {
+  border-color: var(--bad);
+  background: color-mix(in srgb, var(--bad) 20%, var(--card));
+}
+
+.input-zone {
+  margin-top: 0.7rem;
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 0.5rem;
+}
+
+.input-zone input {
+  border: 1px solid color-mix(in srgb, var(--muted) 45%, transparent);
+  background: var(--surface);
+  color: var(--text);
+  border-radius: 10px;
+  padding: 0.74rem;
+}
+
+.hidden {
+  display: none;
+}
+
+.feedback {
+  min-height: 22px;
+  margin: 0.7rem 0;
+  font-weight: 600;
+}
+
+.actions {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0.5rem;
+}
+
+button {
+  border: none;
+  cursor: pointer;
+}
+
+.primary,
+.ghost {
+  border-radius: 12px;
+  padding: 0.78rem;
+  font-weight: 700;
+}
+
+.primary {
+  background: var(--primary);
+  color: white;
+}
+
+.primary:disabled {
+  opacity: 0.55;
+}
+
+.ghost {
+  background: color-mix(in srgb, var(--primary) 16%, transparent);
+  color: var(--text);
+}
+
+.booster-card ul {
+  margin: 0.5rem 0 0;
+  padding-left: 1rem;
+  color: var(--muted);
+  display: grid;
+  gap: 0.45rem;
+}
+
+.tip {
+  margin: 0.8rem 0 0;
+  padding: 0.65rem;
+  border-radius: 10px;
+  background: color-mix(in srgb, var(--accent) 18%, transparent);
+  color: var(--text);
+  font-size: 0.9rem;
+}
+
+.footer-note {
+  text-align: center;
+  color: var(--muted);
+}
+
+@media (min-width: 768px) {
+  .app-shell {
+    padding-top: 2rem;
+  }
+}
