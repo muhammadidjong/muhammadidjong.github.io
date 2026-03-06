@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>LughahQuest+ | Bahasa Al-Qur'an</title>
+    <meta
+      name="description"
+      content="Aplikasi mobile-first untuk belajar bahasa Al-Qur'an dengan gamifikasi intensif, memori aktif, dan review adaptif."
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="app-shell">
+      <header class="card topbar">
+        <div>
+          <p class="eyebrow">Mobile First • Fokus Hafalan Membekas</p>
+          <h1>LughahQuest+</h1>
+        </div>
+        <button id="themeToggle" class="chip" type="button" aria-label="Ganti tema">🌙</button>
+      </header>
+
+      <section class="stats-grid">
+        <article class="card stat">
+          <span>🔥 Streak</span>
+          <strong id="streak">0 Hari</strong>
+        </article>
+        <article class="card stat">
+          <span>⭐ XP</span>
+          <strong id="xp">0</strong>
+        </article>
+        <article class="card stat">
+          <span>🏅 Level</span>
+          <strong id="level">1</strong>
+        </article>
+      </section>
+
+      <section class="card mission-card">
+        <div>
+          <p class="eyebrow">Misi Harian</p>
+          <h2 id="missionTitle">Dasar Kosakata Qur'ani</h2>
+          <small id="missionHint">Selesaikan 6 latihan untuk bonus XP +25</small>
+        </div>
+        <div class="progress-wrap" aria-label="Progress misi">
+          <div id="progressBar" class="progress-bar"></div>
+        </div>
+      </section>
+
+      <section class="card prompt-card">
+        <div class="prompt-head">
+          <p class="eyebrow" id="modeLabel">MODE: PILIHAN GANDA</p>
+          <button id="speakBtn" type="button" class="chip">🔊 Dengarkan</button>
+        </div>
+
+        <p id="arabicWord" class="arabic-word">...</p>
+        <p id="translit" class="translit">...</p>
+        <h3 id="question">Memuat pertanyaan...</h3>
+
+        <div id="options" class="options"></div>
+
+        <div id="inputZone" class="input-zone hidden">
+          <input id="typingAnswer" type="text" placeholder="Ketik jawaban kamu..." autocomplete="off" />
+          <button id="submitTyping" class="primary" type="button">Cek Jawaban</button>
+        </div>
+
+        <p id="feedback" class="feedback" role="status" aria-live="polite"></p>
+
+        <div class="actions">
+          <button id="nextBtn" class="primary" type="button" disabled>Lanjut</button>
+          <button id="reviewBtn" class="ghost" type="button">Review Salah</button>
+          <button id="resetBtn" class="ghost" type="button">Ulang dari Awal</button>
+        </div>
+      </section>
+
+      <section class="card booster-card">
+        <h3>⚡ Booster Memori 2x</h3>
+        <ul>
+          <li><strong>Dual coding:</strong> Arab + transliterasi + cerita mini.</li>
+          <li><strong>Recall aktif:</strong> campuran pilihan ganda dan ketik jawaban.</li>
+          <li><strong>Review adaptif:</strong> soal salah otomatis kembali lebih sering.</li>
+        </ul>
+        <p id="boosterTip" class="tip"></p>
+      </section>
+
+      <footer class="footer-note">
+        <small>
+          Terinspirasi dari buku <em>The Qur'an's Language: A New Approach</em>. Konten ini adalah
+          prototipe pembelajaran interaktif untuk pemula.
+        </small>
+      </footer>
+    </main>
+
+    <script src="app.js"></script>
+  </body>
+</html>
